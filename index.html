@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><title>سيارتي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f3;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+.app{max-width:520px;min-height:100vh;margin:auto;background:#fff}.screen{display:none;padding:22px 18px 40px}.active{display:block}
+.hero{margin-top:30px;padding:25px;border-radius:24px;background:#111827;color:#fff}h1{font-size:29px;margin:5px 0 10px}h2{margin:6px 0 10px}.muted{color:#6b7280}
+.card{border:1px solid #e5e7eb;border-radius:18px;padding:16px;margin:12px 0}label{display:block;font-weight:700;margin:12px 0 6px}
+select{width:100%;padding:14px;border:1px solid #d1d5db;border-radius:12px;background:white;font-size:16px}
+button{font:inherit}.btn{width:100%;border:0;border-radius:13px;padding:14px;margin-top:12px;background:#111827;color:#fff;font-weight:800}.back{border:0;background:#f3f4f6;padding:8px 12px;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid #e5e7eb;background:white;border-radius:15px;padding:16px;text-align:right}
+.badge{display:inline-block;padding:5px 9px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800}
+.shop{border-top:1px solid #eee;padding:15px 0}.shop:first-child{border-top:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-size:20px;font-weight:900}
+.spinner{width:45px;height:45px;border:4px solid #e5e7eb;border-top-color:#111827;border-radius:50%;animation:spin 1s linear infinite;margin:35px auto}@keyframes spin{to{transform:rotate(360deg)}}
+</style></head>
+<body><main class="app">
+
+<section id="home" class="screen active">
+<div style="font-size:30px;font-weight:900">🚗 سيارتي</div><div class="muted">دليل قطع غيار سيارتك</div>
+<div class="hero"><h1>اعرف قطعتك، تأكد منها، واطلبها.</h1><p>أدخل بيانات السيارة وسيبقى دليل البحث محفوظًا على هذا الجهاز في الـDemo.</p><button class="btn" onclick="go('vehicle')">ابدأ الآن</button></div>
+<div class="card"><b>كيف يعمل؟</b><p class="muted">السيارة → AI → دليل القطع → التوافق → المحلات → الطلب.</p></div>
+</section>
+
+<section id="vehicle" class="screen">
+<button class="back" onclick="go('home')">← رجوع</button><h2>بيانات السيارة</h2><p class="muted">هذه نسخة Demo؛ البيانات المعروضة تجريبية.</p>
+<div class="card">
+<label>الشركة</label><select id="make"><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option></select>
+<label>الموديل</label><select id="model"><option>Camry</option><option>Corolla</option><option>RAV4</option></select>
+<label>سنة الصنع</label><select id="year"><option>2018</option><option>2019</option><option>2020</option><option>2021</option></select>
+<label>الفئة</label><select id="trim"><option>SE</option><option>LE</option><option>XLE</option></select>
+<button class="btn" onclick="research()">🤖 ابدأ البحث</button></div>
+</section>
+
+<section id="loading" class="screen" style="text-align:center"><div class="spinner"></div><h2>سيارتي AI يعمل...</h2><p id="step" class="muted"></p></section>
+
+<section id="guide" class="screen">
+<button class="back" onclick="go('vehicle')">← تغيير السيارة</button><h2>🤖 دليل سيارتي</h2><p id="vehicleTitle" class="muted"></p>
+<div class="card"><span class="badge">✓ الدليل محفوظ في Demo</span><p class="muted">في النسخة الحقيقية سيتم جلب البيانات من مصادر موثوقة وتحديثها عند الحاجة.</p></div>
+<div class="grid" id="systems"></div></section>
+
+<section id="parts" class="screen"><button class="back" onclick="go('guide')">← دليل السيارة</button><h2 id="systemTitle"></h2><div id="partsList"></div></section>
+
+<section id="detail" class="screen"><button class="back" onclick="go('parts')">← القطع</button><h2 id="partTitle"></h2>
+<div class="card"><span class="badge">🟢 متوافق — Demo</span><h3>🤖 دليل القطعة</h3>
+<p><b>الوظيفة:</b> شرح مبسط لوظيفة القطعة.</p><p><b>علامات تستدعي الفحص:</b> معلومات توضيحية تجريبية.</p><p><b>OEM:</b> DEMO-OEM-123</p>
+<button class="btn" onclick="showStores()">🏪 شوف المحلات</button></div></section>
+
+<section id="shops" class="screen"><button class="back" onclick="go('detail')">← دليل القطعة</button><h2>🏪 المحلات</h2><p id="shopPart" class="muted"></p><div class="card" id="shopsList"></div></section>
+
+<section id="order" class="screen"><button class="back" onclick="go('shops')">← المحلات</button><h2>🛒 تأكيد الطلب</h2><div class="card">
+<p><b id="orderPart"></b></p><p id="orderStore" class="muted"></p><div class="row"><span>سعر القطعة</span><b id="orderPrice"></b></div>
+<div class="row"><span>التوصيل</span><b>10 د.ل</b></div><hr><div class="row"><b>الإجمالي</b><b id="total"></b></div>
+<button class="btn" onclick="go('done')">تأكيد الطلب</button></div></section>
+
+<section id="done" class="screen"><div class="hero"><h1>✅ تم استلام الطلب</h1><p>تدفق الطلب تجريبي في هذه النسخة.</p><button class="btn" onclick="go('home')">الرئيسية</button></div></section>
+</main>
+<script>
+const systemsData={"🔧 المحرك":["فلتر الزيت","فلتر الهواء","شمعات الإشعال","مضخة المياه"],"🛑 الفرامل":["فحمات الفرامل الأمامية","فحمات الفرامل الخلفية","أقراص الفرامل الأمامية","حساس ABS"],"⚡ الكهرباء":["البطارية","الدينامو","السلف","حساسات المحرك"],"🛞 التعليق والتوجيه":["المساعدات","المقصات","رمانات العجل","أذرعة التوجيه"],"❄️ التبريد والتكييف":["الرديتر","مضخة المياه","الثرموستات","مروحة التبريد"],"⚙️ ناقل الحركة":["فلتر ناقل الحركة","زيت ناقل الحركة","حساس السرعة"],"⛽ الوقود":["طرمبة الوقود","فلتر الوقود","حساس الوقود"],"🛢️ الزيوت والفلاتر":["فلتر الزيت","فلتر الهواء","فلتر المكيف","زيت المحرك"],"💡 الإضاءة":["مصباح أمامي","مصباح خلفي","مصباح إشارة"]};
+let currentPart="";
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0)}
+function research(){go("loading");const steps=["تحديد مواصفات السيارة...","فحص ذاكرة البحث...","البحث في قاعدة المعرفة...","التحقق من المصادر...","جمع قطع الغيار...","فحص التوافق...","تجهيز الدليل..."];let i=0;const t=setInterval(()=>{step.textContent=steps[i++];if(i>=steps.length){clearInterval(t);const vehicle={make:make.value,model:model.value,year:year.value,trim:trim.value};localStorage.setItem("sayartyVehicle",JSON.stringify(vehicle));localStorage.setItem("sayartyGuideUpdated",new Date().toISOString());setTimeout(()=>{vehicleTitle.textContent=`${vehicle.make} ${vehicle.model} • ${vehicle.year} • ${vehicle.trim}`;renderSystems();go("guide")},450)}},500)}
+function renderSystems(){systems.innerHTML="";Object.keys(systemsData).forEach(s=>{const b=document.createElement("button");b.className="item";b.innerHTML=`<b>${s}</b><br><span class="muted">${systemsData[s].length} قطع</span>`;b.onclick=()=>renderParts(s);systems.appendChild(b)})}
+function renderParts(s){systemTitle.textContent=s;partsList.innerHTML="";systemsData[s].forEach(p=>{const d=document.createElement("div");d.className="card item";d.innerHTML=`<b>${p}</b><br><span class="badge">🟢 متوافق — Demo</span>`;d.onclick=()=>detail(p);partsList.appendChild(d)});go("parts")}
+function detail(p){currentPart=p;partTitle.textContent=p;shopPart.textContent=p;go("detail")}
+function showStores(){shopsList.innerHTML="";[["محل النجم","150 د.ل","⭐ 4.9 • 2.1 كم"],["محل الخليج","135 د.ل","⭐ 4.7 • 3.4 كم"],["محل المدينة","165 د.ل","⭐ 4.8 • 1.7 كم"]].forEach(s=>{const d=document.createElement("div");d.className="shop";d.innerHTML=`<div class="row"><b>${s[0]}</b><span class="badge">متوفر</span></div><p class="muted">${s[2]}</p><div class="row"><span class="price">${s[1]}</span><button class="btn" style="width:auto;margin:0" onclick="choose('${s[0]}','${s[1]}')">اختيار</button></div>`;shopsList.appendChild(d)});go("shops")}
+function choose(store,price){orderPart.textContent=currentPart;orderStore.textContent=store;orderPrice.textContent=price;total.textContent=(parseInt(price)+10)+" د.ل";go("order")}
+</script></body></html>
